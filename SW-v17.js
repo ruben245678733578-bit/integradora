@@ -1,4 +1,3 @@
-
 const CACHE_NAME = 'fake-gods-pwa-v18';
 
 const CORE = [
@@ -67,7 +66,7 @@ self.addEventListener('fetch', event => {
                         });
                     }
 
-                    return new Response('', {
+                    return new Response(null, {
                         status: 204,
                         headers: {
                             'X-Fake-Gods-Connectivity': 'online',

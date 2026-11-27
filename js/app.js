@@ -42,7 +42,7 @@ async function hasInternetConnection(){
     headers:{'Cache-Control':'no-cache'},signal:controller.signal
    });
   } finally { clearTimeout(timeout); }
-  return response.ok; // Cualquier respuesta HTTP exitosa confirma que el servidor está disponible.
+  return response.ok && (response.status===200 || (response.status===204 && response.headers.get('X-Fake-Gods-Connectivity')==='online'));
  }catch(error){ return false; }
 }
 let purchaseInProgress=false;
