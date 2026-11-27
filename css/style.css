@@ -180,3 +180,12 @@ footer{padding:30px 5%;display:flex;justify-content:space-between;align-items:ce
 .offline-page>p:not(.eyebrow){max-width:520px;font-size:14px;line-height:1.8;color:#555;margin:0 0 12px}
 .offline-page .offline-note{font-size:11px!important;color:#888!important;margin-bottom:28px!important}
 .offline-page .button{min-width:230px;justify-content:center}
+
+/* ICONO DEL CARRITO: reemplaza el texto sin alterar la lógica existente */
+.header-actions .cart-icon-button{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:5px;border:0;background:transparent;cursor:pointer}
+.cart-icon-button img,.cart-icon-link img{display:block;width:32px;height:32px;object-fit:contain}
+.cart-icon-link{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:5px}
+.cart-count{position:absolute;top:0;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#d7ff00;color:#111;font-size:10px;font-weight:700;line-height:17px;text-align:center;letter-spacing:0}
+.detail-info .cart-icon-link{margin:8px auto 0}
+.detail-info .cart-icon-link img{width:38px;height:38px}
+@media(max-width:800px){.header-actions .cart-icon-button{width:42px;height:42px}.cart-icon-button img,.cart-icon-link img{width:30px;height:30px}}

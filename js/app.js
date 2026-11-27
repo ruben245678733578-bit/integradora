@@ -10,7 +10,7 @@ const readOrders=()=>{try{return JSON.parse(localStorage.getItem(ORDERS_KEY)||'[
 const writeOrders=orders=>localStorage.setItem(ORDERS_KEY,JSON.stringify(orders));
 const toastEl=document.getElementById('toast');
 function toast(message){if(!toastEl)return;toastEl.textContent=message;toastEl.style.display='block';setTimeout(()=>toastEl.style.display='none',2400)}
-function updateCount(){const n=readCart().reduce((s,p)=>s+(p.quantity||1),0);document.querySelectorAll('#cartCount').forEach(e=>e.textContent=n)}
+function updateCount(){const n=readCart().reduce((s,p)=>s+(p.quantity||1),0);document.querySelectorAll('.cart-count').forEach(e=>e.textContent=n)}
 let activeFilter='all';
 function renderProducts(){
  const grid=document.getElementById('productGrid');if(!grid)return;

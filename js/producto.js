@@ -10,7 +10,7 @@ let color=product.defaultColor,side='front',payment='';
 const readCart=()=>{try{return JSON.parse(localStorage.getItem(CART_KEY)||'[]')}catch{return []}};
 const writeCart=items=>localStorage.setItem(CART_KEY,JSON.stringify(items));
 const count=()=>readCart().reduce((n,p)=>n+(p.quantity||1),0);
-function updateCount(){$('cartCount').textContent=count()}
+function updateCount(){document.querySelectorAll('.cart-count').forEach(e=>e.textContent=count())}
 function notify(message){const t=$('toast');t.textContent=message;t.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.style.display='none',2400)}
 function updateGallery(){const pair=product.colors[color];$('detailMainImage').src=pair[side];$('detailMainImage').alt=`${product.name}, vista ${side==='front'?'frontal':'trasera'}, color ${color}`;$('frontThumbImg').src=pair.front;$('backThumbImg').src=pair.back;$('frontThumb').classList.toggle('active',side==='front');$('backThumb').classList.toggle('active',side==='back');$('selectedColorName').textContent=color;}
 function renderColors(){const host=$('detailColorOptions');host.innerHTML='';Object.entries(product.colors).forEach(([name,pair])=>{const btn=document.createElement('button');btn.type='button';btn.className='detail-color-option'+(name===color?' selected':'');btn.setAttribute('aria-pressed',String(name===color));btn.innerHTML=`<img src="${pair.front}" alt="Playera color ${name}"><span>${name}</span>`;btn.addEventListener('click',()=>{color=name;side='front';renderColors();updateGallery()});host.appendChild(btn)})}
