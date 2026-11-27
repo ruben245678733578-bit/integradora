@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Fake Gods — tienda de ropa urbana.">
+  <title>Fake Gods | Streetwear</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="icon" href="img/icon-192.png?v=9">
+</head>
+<body>
+  <div class="announcement">FAKE GODS — STREETWEAR / NUEVA COLECCIÓN</div>
+  <header class="site-header">
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+    <a class="logo logo-image" href="#" aria-label="Fake Gods inicio"><img src="img/no_fondo3.png" alt="Logo Fake Gods"></a>
+    <nav class="desktop-nav">
+      <a href="#catalogo">TIENDA</a><a href="pedidos.html">PEDIDOS</a><a href="#destacados">DESTACADOS</a><a href="#nosotros">NOSOTROS</a>
+    </nav>
+    <div class="header-actions">
+      <button id="searchBtn" aria-label="Buscar">⌕</button>
+      <button id="cartBtn" aria-label="Carrito">CARRITO <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#catalogo">Tienda</a><a href="pedidos.html">Pedidos</a><a href="#destacados">Destacados</a><a href="#nosotros">Nosotros</a>
+  </div>
+  <section class="hero">
+    <!-- IMAGEN HERO: coloca tu imagen principal en img/hero.jpg y descomenta la regla correspondiente en css/style.css -->
+    <div class="hero-copy">
+      <p class="eyebrow">FAKE GODS / COLLECTION 01</p>
+      <h1>NO SIGAS<br><span>EL ORDEN.</span></h1>
+      <p>Una identidad propia. Ropa para quienes crean su camino.</p>
+      <a class="button button-light" href="#catalogo">EXPLORAR COLECCIÓN <span>↗</span></a>
+    </div>
+    <div class="hero-image-placeholder hero-photo"><img src="img/hero-collection-v13.jpg" alt="Colección de playeras Fake Gods"></div>
+  </section>
+
+  <main>
+    <section class="section intro" id="destacados">
+      <div><p class="eyebrow">NUEVA TEMPORADA</p><h2>ESTILO SIN<br>REGLAS.</h2></div>
+      <p class="intro-text">Diseños urbanos, básicos esenciales y piezas que hablan por sí mismas.</p>
+    </section>
+
+    <section class="section catalog" id="catalogo">
+      <div class="catalog-heading">
+        <div><p class="eyebrow">FAKE GODS / SHOP</p><h2>CAMISETAS</h2></div>
+        <span id="productTotal">6 PRODUCTOS</span>
+      </div>
+      <div class="toolbar">
+        <div class="filters">
+          <button class="filter-chip active" data-filter="all">TODOS</button>
+          <button class="filter-chip" data-filter="boxy">BOXY FIT</button>
+          <button class="filter-chip" data-filter="regular">REGULAR FIT</button>
+          <button class="filter-chip" data-filter="oversize">OVERSIZE</button>
+        </div>
+        <label class="sort-label">ORDENAR
+          <select id="sortSelect">
+            <option value="featured">Destacados</option>
+            <option value="low">Precio: menor a mayor</option>
+            <option value="high">Precio: mayor a menor</option>
+            <option value="name">Nombre A-Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="search-row" id="searchRow">
+        <input type="search" id="searchInput" placeholder="Buscar prendas..." aria-label="Buscar productos">
+      </div>
+      <div class="product-grid" id="productGrid">
+        <!-- Las tarjetas se generan desde js/app.js. Para cambiar productos, edita el arreglo PRODUCTS. -->
+      </div>
+    </section>
+
+    <section class="campaign">
+      <!-- IMAGEN CAMPAÑA: coloca tu imagen en img/campaign.jpg y reemplaza el bloque placeholder si deseas. -->
+      <div class="campaign-placeholder"><img src="img/tee2-front.jpg" alt="Playera de la colección Fake Gods"></div>
+      <div class="campaign-copy"><p class="eyebrow">FAKE GODS — MANIFESTO</p><h2>BE YOUR<br>OWN GOD.</h2><a href="#catalogo" class="button button-light">DESCUBRIR MÁS ↗</a></div>
+    </section>
+
+    <section class="section about" id="nosotros">
+      <p class="eyebrow">NUESTRA IDENTIDAD</p>
+      <h2>NO ES SOLO<br>LO QUE VISTES.<br><span>ES QUIÉN ERES.</span></h2>
+      <p>Fake Gods es una propuesta de moda urbana que combina comodidad, actitud y diseño.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo footer-logo logo-image" href="#" aria-label="Fake Gods inicio"><img src="img/no_fondo3.png" alt="Logo Fake Gods"></a>
+    <p>© 2026 FAKE GODS. PROYECTO EMPRESARIAL.</p>
+    <a href="#top">VOLVER ARRIBA ↑</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="cart-panel" id="cartPanel" aria-hidden="true">
+    <div class="cart-head"><h3>Tu carrito</h3><button id="closeCart" aria-label="Cerrar carrito">✕</button></div>
+    <div id="cartItems"></div><div class="cart-total">TOTAL <strong id="cartTotal">$0 MXN</strong></div>
+    <button class="button button-dark" id="checkoutBtn">FINALIZAR PEDIDO</button>
+    
+  </div>
+  <div class="overlay" id="overlay"></div>
+  <script src="js/app.js?v=17"></script>
+</body>
+</html>
