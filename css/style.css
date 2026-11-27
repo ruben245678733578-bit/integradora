@@ -181,11 +181,53 @@ footer{padding:30px 5%;display:flex;justify-content:space-between;align-items:ce
 .offline-page .offline-note{font-size:11px!important;color:#888!important;margin-bottom:28px!important}
 .offline-page .button{min-width:230px;justify-content:center}
 
-/* ICONO DEL CARRITO: reemplaza el texto sin alterar la lógica existente */
-.header-actions .cart-icon-button{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:5px;border:0;background:transparent;cursor:pointer}
-.cart-icon-button img,.cart-icon-link img{display:block;width:32px;height:32px;object-fit:contain}
-.cart-icon-link{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:5px}
-.cart-count{position:absolute;top:0;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#d7ff00;color:#111;font-size:10px;font-weight:700;line-height:17px;text-align:center;letter-spacing:0}
-.detail-info .cart-icon-link{margin:8px auto 0}
-.detail-info .cart-icon-link img{width:38px;height:38px}
-@media(max-width:800px){.header-actions .cart-icon-button{width:42px;height:42px}.cart-icon-button img,.cart-icon-link img{width:30px;height:30px}}
+
+/* ICONO DEL CARRITO: solo los botones de la esquina superior derecha */
+.header-actions .cart-icon-button{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  padding:5px;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  flex:0 0 44px;
+  font-size:initial;
+  line-height:1;
+}
+.header-actions .cart-icon-button img{
+  display:block;
+  width:32px !important;
+  height:32px !important;
+  max-width:32px !important;
+  max-height:32px !important;
+  object-fit:contain;
+}
+.header-actions .cart-icon-button .cart-count{
+  position:absolute;
+  top:0;
+  right:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:17px;
+  height:17px;
+  padding:0 4px;
+  border-radius:999px;
+  background:var(--accent);
+  color:#111;
+  font-size:10px;
+  font-weight:700;
+  line-height:17px;
+  letter-spacing:0;
+  text-align:center;
+  box-sizing:border-box;
+}
+@media(max-width:800px){
+  .header-actions .cart-icon-button{width:42px;height:42px;min-width:42px;flex-basis:42px}
+  .header-actions .cart-icon-button img{width:30px !important;height:30px !important;max-width:30px !important;max-height:30px !important}
+}

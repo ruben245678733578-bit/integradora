@@ -2,96 +2,113 @@
 const CACHE_NAME = 'fake-gods-pwa-v18';
 
 const CORE = [
-  './',
-  './index.html',
-  './producto.html',
-  './carrito.html',
-  './compra-exitosa.html',
-  './pedidos.html',
-  './sin-conexion.html',
-  './css/style.css',
-  './js/app.js',
-  './js/producto.js',
-  './js/pedidos.js',
-  './manifest.json',
-  './img/no_fondo3.png',
-  './img/hero-collection-v13.jpg',
-  './img/icon-192.png',
-  './img/icon-512.png'
+    "./",
+    "./index.html",
+    "./producto.html",
+    "./carrito.html",
+    "./compra-exitosa.html",
+    "./pedidos.html",
+    "./sin-conexion.html",
+    "./css/style.css",
+    "./js/app.js",
+    "./js/producto.js",
+    "./js/pedidos.js",
+    "./manifest.json",
+    "./img/no_fondo3.png",
+    "./img/hero-collection-v13.jpg",
+    "./img/icon-192.png",
+    "./img/icon-512.png",
+    "./img/carrito.png"
 ];
 
-// INSTALACIÓN
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE))
-      .then(() => self.skipWaiting())
-  );
-});
-
-// ACTIVACIÓN
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys =>
-        Promise.all(
-          keys
-            .filter(key =>
-              key.startsWith('fake-gods-pwa-') &&
-              key !== CACHE_NAME
-            )
-            .map(key => caches.delete(key))
-        )
-      )
-      .then(() => self.clients.claim())
-  );
-});
-
-// PETICIONES
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  const url = new URL(request.url);
-
-  // COMPROBACIÓN REAL DE CONEXIÓN
-  if (
-    request.method === 'GET' &&
-    url.origin === self.location.origin &&
-    url.pathname.endsWith('/manifest.json') &&
-    url.searchParams.has('__fg_ping')
-  ) {
-    event.respondWith(
-      fetch(request, { cache: 'no-store' })
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(CORE))
+            .then(() => self.skipWaiting())
     );
-    return;
-  }
+});
 
-  // IGNORAR PETICIONES QUE NO SEAN GET
-  // O QUE PERTENEZCAN A OTRO ORIGEN
-  if (
-    request.method !== 'GET' ||
-    url.origin !== self.location.origin
-  ) {
-    return;
-  }
+self.addEventListener('activate', event => {
+    event.waitUntil(
+        caches.keys()
+            .then(keys =>
+                Promise.all(
+                    keys
+                        .filter(k =>
+                            k.startsWith('fake-gods-pwa-') &&
+                            k !== CACHE_NAME
+                        )
+                        .map(k => caches.delete(k))
+                )
+            )
+            .then(() => self.clients.claim())
+    );
+});
 
-  // ESTRATEGIA: RED PRIMERO, CACHÉ COMO RESPALDO
-  event.respondWith(
-    fetch(request)
-      .then(response => {
-        if (response.ok) {
-          const copy = response.clone();
+self.addEventListener('fetch', event => {
+    const request = event.request;
+    const url = new URL(request.url);
 
-          caches.open(CACHE_NAME)
-            .then(cache => cache.put(request, copy));
-        }
+    // Comprobación real de conexión para registrar pedidos.
+    if (
+        request.method === 'GET' &&
+        url.origin === self.location.origin &&
+        url.pathname.endsWith('/manifest.json') &&
+        url.searchParams.has('__fg_ping')
+    ) {
+        event.respondWith(
+            fetch(request, { cache: 'no-store' })
+                .then(response => {
+                    if (!response.ok) {
+                        return new Response('', {
+                            status: 503,
+                            headers: { 'Cache-Control': 'no-store' }
+                        });
+                    }
 
-        return response;
-      })
-      .catch(() =>
-        caches.match(request)
-          .then(cached =>
-            cached || caches.match('./index.html')
-          )
-      )
-  );
+                    return new Response('', {
+                        status: 204,
+                        headers: {
+                            'X-Fake-Gods-Connectivity': 'online',
+                            'Cache-Control': 'no-store'
+                        }
+                    });
+                })
+                .catch(() =>
+                    new Response('', {
+                        status: 503,
+                        headers: { 'Cache-Control': 'no-store' }
+                    })
+                )
+        );
+        return;
+    }
+
+    if (
+        request.method !== 'GET' ||
+        url.origin !== self.location.origin
+    ) {
+        return;
+    }
+
+    event.respondWith(
+        fetch(request)
+            .then(response => {
+                if (response.ok) {
+                    const copy = response.clone();
+
+                    caches.open(CACHE_NAME)
+                        .then(cache => cache.put(request, copy));
+                }
+
+                return response;
+            })
+            .catch(() =>
+                caches.match(request)
+                    .then(cached =>
+                        cached || caches.match('./index.html')
+                    )
+            )
+    );
 });
