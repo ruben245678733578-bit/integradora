@@ -95,6 +95,29 @@ footer{padding:30px 5%;display:flex;justify-content:space-between;align-items:ce
 .payment-picker .detail-label{margin-bottom:8px}
 @media(max-width:480px){.payment-method-grid{grid-template-columns:1fr 1fr}.payment-method{font-size:9px;padding:10px 5px}}
 
+.order-item img{width:105px;height:130px;object-fit:contain;background:#f0f0ee}
+.order-item-info{display:flex;flex:1;flex-direction:column;gap:6px;font-size:12px}
+.order-item-info span{font-size:10px;color:#777}
+.order-item-price{font-size:12px;white-space:nowrap}
+.order-delivery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:20px}
+.order-delivery div{display:flex;flex-direction:column;gap:8px}
+.order-delivery small{font-size:9px;letter-spacing:1px;color:#777}
+.order-delivery strong{font-size:13px}
+.orders-empty{text-align:center;padding:65px 20px;background:#efefed}
+.orders-empty h2{font-size:clamp(38px,6vw,65px);margin:15px 0 25px}
+.orders-empty .button{display:inline-flex;width:auto}
+@media(max-width:600px){.order-card{padding:16px}.order-heading{align-items:flex-start;flex-direction:column}.order-item{align-items:flex-start;gap:12px}.order-item img{width:82px;height:108px}.order-item-price{display:none}.order-delivery{grid-template-columns:1fr;gap:15px}}
+
+
+/* Página de bloqueo de compra cuando el dispositivo está sin conexión. */
+.offline-page{min-height:68vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 22px;max-width:760px;margin:0 auto}
+.offline-mark{width:76px;height:76px;border:1px solid #111;border-radius:50%;display:grid;place-items:center;font-size:48px;line-height:1;margin:12px 0 22px}
+.offline-page h1{font-family:Anton,Impact,sans-serif;font-size:clamp(58px,10vw,112px);line-height:.88;margin:0 0 24px;letter-spacing:-2px}
+.offline-page h1 span{color:#888}
+.offline-page>p:not(.eyebrow){max-width:520px;font-size:14px;line-height:1.8;color:#555;margin:0 0 12px}
+.offline-page .offline-note{font-size:11px!important;color:#888!important;margin-bottom:28px!important}
+.offline-page .button{min-width:230px;justify-content:center}
+
 /* FAKE GODS — tamaño controlado de los iconos del encabezado y redes sociales */
 .site-header .header-actions .cart-icon-button {
   width: 36px !important;
@@ -186,3 +209,4 @@ footer{padding:30px 5%;display:flex;justify-content:space-between;align-items:ce
     max-height: 22px !important;
   }
 }
+
