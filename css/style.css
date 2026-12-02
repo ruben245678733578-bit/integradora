@@ -95,6 +95,69 @@ footer{padding:30px 5%;display:flex;justify-content:space-between;align-items:ce
 .payment-picker .detail-label{margin-bottom:8px}
 @media(max-width:480px){.payment-method-grid{grid-template-columns:1fr 1fr}.payment-method{font-size:9px;padding:10px 5px}}
 
+/* Selector visual de variantes: cada opción usa su propia fotografía de la prenda. */
+.detail-color-options{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.detail-color-option{width:92px;border:1px solid #d5d5d5;background:#fff;padding:5px;cursor:pointer;text-align:center;color:#111;transition:border-color .2s,transform .2s}
+.detail-color-option img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e7e7e4}
+.detail-color-option span{display:block;font-size:10px;letter-spacing:.5px;padding:7px 2px 3px}
+.detail-color-option.selected{border:2px solid #111;padding:4px;transform:translateY(-2px)}
+.detail-thumbs button:focus-visible,.detail-color-option:focus-visible{outline:2px solid #111;outline-offset:3px}
+
+/* Ajustes de la ficha de producto: galería y selector siempre visibles. */
+.detail-gallery{min-width:0}
+.detail-gallery>img{display:block;width:100%;min-height:320px;object-fit:contain;background:#f0f0ee}
+.detail-thumbs button.active{border:2px solid #111}
+.detail-color-options{display:flex!important;flex-wrap:wrap;gap:12px;margin-top:12px}
+.detail-color-option{display:block;flex:0 0 104px;min-height:132px;border:1px solid #d5d5d5;background:#fff;padding:5px;cursor:pointer;text-align:center;color:#111}
+.detail-color-option img{display:block;width:100%;height:104px;object-fit:contain;background:#efefed}
+.detail-color-option span{display:block;padding:7px 2px 3px;font-size:11px;letter-spacing:.5px;color:#111}
+.detail-color-option.selected{border:2px solid #111;padding:4px}
+.payment-method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.payment-method{display:block;visibility:visible;opacity:1}
+@media(max-width:800px){.detail-gallery>img{min-height:280px}.detail-color-option{flex-basis:92px}}
+
+.logo-image img{width:155px;height:auto;max-height:54px;object-fit:contain;background:transparent;padding:0}
+
+.logo-image img{background:transparent;padding:0;width:155px;height:52px;object-fit:contain}
+
+/* V8: controles de ficha de producto claramente visibles */
+.detail-gallery>img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#ededeb;min-height:320px}
+.detail-thumbs button{display:flex;flex-direction:column;gap:4px;width:104px;height:auto;min-height:122px;padding:5px;border:1px solid #ccc;background:#fff;cursor:pointer}
+.detail-thumbs button.active{border:2px solid #111}
+.detail-thumbs img{display:block;width:100%;height:94px;object-fit:contain;background:#ededeb}
+.detail-thumbs button span{font-size:9px;letter-spacing:1px;color:#111}
+.detail-color-options{display:flex!important;flex-wrap:wrap;gap:10px;margin-top:12px}
+.detail-color-option{display:flex!important;flex-direction:column;align-items:center;gap:5px;flex:0 0 100px;width:100px;min-height:130px;padding:5px;border:1px solid #bbb;background:#fff;color:#111;cursor:pointer;opacity:1;visibility:visible}
+.detail-color-option img{display:block;width:88px;height:88px;object-fit:contain;background:#ededeb}
+.detail-color-option span{display:block;color:#111;font-size:10px;letter-spacing:.6px}
+.detail-color-option.selected{border:2px solid #111;padding:4px;background:#f3f3f1}
+.payment-method-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 20px}
+.payment-method{display:block!important;min-height:48px;padding:11px 8px;border:1px solid #999;background:#fff;color:#111;font-size:10px;font-weight:700;cursor:pointer;opacity:1;visibility:visible}
+.payment-method.selected{background:#111;color:#fff;border-color:#111}
+.payment-error{display:none;color:#b3261e;font-size:11px;margin:10px 0}
+#detailAdd{display:block;width:100%;min-height:48px;cursor:pointer}
+#detailAdd:disabled{opacity:.6;cursor:wait}
+@media(max-width:800px){.detail-layout{grid-template-columns:1fr}.detail-info{position:static}.detail-gallery>img{min-height:260px}}
+
+/* V10: el catálogo muestra el frente y la parte trasera correspondientes a cada modelo */
+.product-photo{position:relative;display:block;overflow:hidden}
+.product-photo .front-img,.product-photo .back-img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .25s ease}
+.product-photo .back-img{position:absolute;inset:0;opacity:0}
+.product-photo:hover .back-img,.product-photo:focus-visible .back-img{opacity:1}
+.product-photo:hover .front-img,.product-photo:focus-visible .front-img{opacity:0}
+
+
+/* Apartado de pedidos Fake Gods */
+.orders-page{padding:35px 5% 90px;max-width:1200px;margin:auto;min-height:65vh}
+.orders-intro{font-size:13px;color:#777;line-height:1.7;margin:18px 0 30px}
+.orders-list{display:grid;gap:24px}
+.order-card{border:1px solid var(--line);background:#fff;padding:24px}
+.order-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.order-heading .eyebrow{margin-bottom:8px;color:#777}
+.order-heading h3{font-family:Anton,Impact,sans-serif;font-size:25px;margin:0}
+.order-heading>span{font-size:11px;color:#777}
+.order-items{display:grid;gap:0}
+.order-item{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
 .order-item img{width:105px;height:130px;object-fit:contain;background:#f0f0ee}
 .order-item-info{display:flex;flex:1;flex-direction:column;gap:6px;font-size:12px}
 .order-item-info span{font-size:10px;color:#777}
@@ -210,3 +273,45 @@ footer{padding:30px 5%;display:flex;justify-content:space-between;align-items:ce
   }
 }
 
+/* Corrección: selector de colores compacto, tres opciones por fila */
+.detail-color-options{
+  display:grid !important;
+  grid-template-columns:repeat(3, 88px) !important;
+  gap:10px !important;
+  justify-content:start !important;
+  align-items:start !important;
+  width:100% !important;
+  margin-top:10px !important;
+}
+.detail-color-options .detail-color-option{
+  display:flex !important;
+  flex:initial !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  box-sizing:border-box !important;
+  width:88px !important;
+  min-width:0 !important;
+  max-width:88px !important;
+  min-height:0 !important;
+  height:auto !important;
+  padding:4px !important;
+  margin:0 !important;
+  overflow:hidden !important;
+}
+.detail-color-options .detail-color-option img{
+  display:block !important;
+  width:76px !important;
+  height:76px !important;
+  max-width:76px !important;
+  max-height:76px !important;
+  object-fit:cover !important;
+}
+.detail-color-options .detail-color-option span{
+  display:block !important;
+  width:100% !important;
+  padding:5px 1px 2px !important;
+  font-size:10px !important;
+  line-height:1.2 !important;
+  text-align:center !important;
+}
